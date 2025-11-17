@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kingdom Nation Global - An international revival movement empowering youth and transforming nations through kingdom principles">
+    <title>Kingdom Nation Global | International Revival Movement</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-purple: #7C3AED;
+            --deep-purple: #5B21B6;
+            --royal-gold: #F59E0B;
+            --midnight-blue: #1E1B4B;
+            --soft-pink: #EC4899;
+            --pure-white: #FFFFFF;
+            --off-white: #F9FAFB;
+            --text-dark: #111827;
+            --text-gray: #6B7280;
+            
+            --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            --gradient-gold: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            --gradient-royal: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #EC4899 100%);
+            
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-script: 'Playfair Display', serif;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--pure-white);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-royal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+        }
+        
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--midnight-blue);
+            margin-top: 56px;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-royal);
+            z-index: 0;
+        }
+        
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.2) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="1" fill="white" opacity="0.1"/></svg>');
+            animation: movePattern 60s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+        
+        .hero-tagline {
+            font-family: var(--font-script);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-style: italic;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons .btn {
+            margin: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .btn-light-custom {
+            background: white;
+            color: var(--deep-purple);
+            border: none;
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--deep-purple);
+        }
+        
+        /* ==================== STATS BAR ==================== */
+.stats-bar {
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    margin-top: -30px;
+    position: relative;
+    z-index: 10;
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.2rem 0.5rem;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for desktop */
+@media (min-width: 992px) {
+    .stat-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+}
+
+.stat-number {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    color: var(--text-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Better spacing on small screens */
+@media (max-width: 576px) {
+    .stats-bar {
+        padding: 2rem 1rem;
+    }
+    
+    .stat-item {
+        padding: 1rem 0;
+    }
+}
+
+        
+        /* ==================== SECTION STYLES ==================== */
+        .section {
+            padding: 6rem 0;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+        
+        .title-accent {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title-accent::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+        
+        /* ==================== VISION CARDS ==================== */
+        .vision-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            height: 100%;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(124, 58, 237, 0.1);
+        }
+        
+        .vision-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-purple);
+        }
+        
+        .vision-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .vision-card:hover .vision-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .vision-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--midnight-blue);
+        }
+        
+        .vision-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        /* ==================== EVENTS SECTION ==================== */
+        .events-section {
+            background: var(--off-white);
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 250px;
+            background: var(--gradient-royal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-content {
+            padding: 2rem;
+        }
+        
+        .event-badge {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .event-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--midnight-blue);
+        }
+        
+        .event-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+        }
+        
+        .event-detail i {
+            margin-right: 0.5rem;
+            color: var(--primary-purple);
+        }
+        
+        /* ==================== MINISTRIES GRID ==================== */
+        .ministry-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .ministry-card:hover {
+            border-color: var(--primary-purple);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .ministry-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ministry-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--midnight-blue);
+        }
+        
+        /* ==================== TESTIMONIALS SLIDER ==================== */
+        .testimonials-section {
+            background: var(--midnight-blue);
+            color: white;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-location {
+            color: var(--royal-gold);
+            font-size: 0.95rem;
+        }
+        
+        /* ==================== PARTNERSHIP SECTION ==================== */
+        .partnership-section {
+            background: var(--gradient-royal);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .partnership-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .partnership-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .partnership-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .partnership-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ==================== NEWSLETTER SECTION ==================== */
+        .newsletter-section {
+            background: var(--off-white);
+            padding: 5rem 0;
+        }
+        
+        .newsletter-card {
+            background: white;
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        
+        .newsletter-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+        
+        .newsletter-form .form-control {
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid #E5E7EB;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form .btn {
+            padding: 1rem 3rem;
+            border-radius: 50px;
+        }
+        
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-section {
+            padding: 5rem 0;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .contact-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--midnight-blue);
+        }
+        
+        .contact-card a {
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .contact-card a:hover {
+            color: var(--soft-pink);
+        }
+        
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--midnight-blue);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .footer h5 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--royal-gold);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--royal-gold);
+            padding-left: 5px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 0.75rem;
+            transition: all 0.3s;
+            font-size: 1.25rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient-gold);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* ==================== FLOATING WHATSAPP ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #20BA5A;
+            color: white;
+        }
+        
+        /* ==================== DARK MODE TOGGLE ==================== */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+
+        /* ==================== RESPONSIVE ==================== */
+        .navbar-brand {
+    white-space: normal !important;
+    word-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+    .navbar-brand {
+        font-size: 0.95rem;
+    }
+}
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem;
+                border-radius: 15px;
+                margin-top: 1rem;
+                box-shadow: var(--shadow-md);
+            }
+            
+            .stats-bar {
+                margin-top: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .newsletter-card {
+                padding: 2rem;
+            }
+            
+            .hero-buttons .btn {
+                display: block;
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-globe2"></i> KINGDOM NATION GLOBAL
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#vision">Vision</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ministries">Ministries</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#partnership">Partner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="#contact" class="btn btn-primary-custom ms-lg-3 mt-3 mt-lg-0">Join Movement</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="hero-content text-center">
+                        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                            Kingdom Nation Global
+                        </h1>
+                        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                            An International Revival Movement
+                        </p>
+                        <p class="hero-tagline" data-aos="fade-up" data-aos-delay="300">
+                            Aligning Nations with Kingdom Principles, Empowering Youth, Transforming Communities
+                        </p>
+                        <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+                            <a href="#events" class="btn btn-light-custom">Upcoming Events</a>
+                            <a href="#partnership" class="btn btn-outline-custom">Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== STATS BAR ==================== -->
+<section class="stats-bar">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="9400">0</div>
+                    <div class="stat-label">Community Members</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="20">0</div>
+                    <div class="stat-label">Nations & Counties Reached</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Events Hosted</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Lives Transformed</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    
+    <!-- ==================== VISION SECTION ==================== -->
+    <section id="vision" class="section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title" data-aos="fade-up">
+                        Our <span class="title-accent">Vision & Mission</span>
+                    </h2>
+                    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Igniting a global revival movement that transforms nations through kingdom principles, youth empowerment, and divine alignment
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4">
+             
+
+   
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="vision-card">
+                        <div class="vision-icon">🔥</div>
+                        <h3>Revival Movement</h3>
+                        <p>Igniting spiritual awakening across continents, bringing transformation through powerful encounters with divine presence and kingdom purpose.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="vision-card">
+                        <div class="vision-icon">👑</div>
+                        <h3>Kingdom Alignment</h3>
+                        <p>Teaching and demonstrating kingdom principles that empower believers to live victoriously and fulfill their divine mandate in every sphere.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="vision-card">
+                        <div class="vision-icon">🌍</div>
+                        <h3>Global Impact</h3>
+                        <p>Building international networks of believers committed to advancing kingdom values and transforming societies through strategic partnerships.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="vision-card">
+                        <div class="vision-icon">⚡</div>
+                        <h3>Youth Empowerment</h3>
+                        <p>Raising up the next generation of kingdom leaders through mentorship, training, and supernatural equipping for global influence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== EVENTS SECTION ==================== -->
+    <section id="events" class="section events-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title" data-aos="fade-up">
+                        <span class="title-accent">Transformative Events</span>
+                    </h2>
+                    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Experience the power of unified worship, kingdom teaching, and supernatural breakthrough
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card">
+                        <div class="event-image">🙏</div>
+                        <div class="event-content">
+                            <span class="event-badge">FEATURED EVENT</span>
+                            <h3 class="event-title">Jesus Fest 2025</h3>
+                            <div class="event-detail">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>Nyahururu, Kenya</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-people-fill"></i>
+                                <span>Multi-Day Revival Gathering</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-star-fill"></i>
+                                <span>Featuring Pastor Sam West & Mercy Masika</span>
+                            </div>
+                            <p class="mt-3">Join thousands for an unprecedented outpouring of worship, prayer, and kingdom teaching that will mark a generation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card">
+                        <div class="event-image">🕊️</div>
+                        <div class="event-content">
+                            <span class="event-badge">PRAYER MOVEMENT</span>
+                            <h3 class="event-title">7 Hours of Intercession</h3>
+                            <div class="event-detail">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>PEFA Church Nyahururu</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-clock-fill"></i>
+                                <span>Extended Prayer in the Spirit</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-heart-fill"></i>
+                                <span>Deep Spiritual Encounters</span>
+                            </div>
+                            <p class="mt-3">Experience breakthrough through sustained corporate prayer, worship, and prophetic intercession for nations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card">
+                        <div class="event-image">🎤</div>
+                        <div class="event-content">
+                            <span class="event-badge">WORSHIP EXPERIENCE</span>
+                            <h3 class="event-title">Kingdom Worship Nights</h3>
+                            <div class="event-detail">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>Various Locations</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-music-note-beamed"></i>
+                                <span>Live Worship & Ministry</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="bi bi-lightning-fill"></i>
+                                <span>Presence-Filled Gatherings</span>
+                            </div>
+                            <p class="mt-3">Monthly gatherings of passionate worshippers creating atmospheres for divine encounters and kingdom manifestation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== MINISTRIES SECTION ==================== -->
+    <section id="ministries" class="section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title" data-aos="fade-up">
+                        Our <span class="title-accent">Ministry Arms</span>
+                    </h2>
+                    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Strategic initiatives reaching every sphere of society with kingdom influence
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">🎓</div>
+                        <h4>Campus Ministry</h4>
+                        <p>Reaching university students with transformative teaching and leadership development.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">💑</div>
+                        <h4>Family & Relationships</h4>
+                        <p>Building strong families through biblical counseling and kingdom marriage principles.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">📱</div>
+                        <h4>Digital Missions</h4>
+                        <p>Leveraging technology to reach millions with gospel content across global platforms.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">🌐</div>
+                        <h4>International Outreach</h4>
+                        <p>Establishing kingdom communities and partnerships across African nations and beyond.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">🎤</div>
+                        <h4>Leadership Training</h4>
+                        <p>Equipping emerging leaders with kingdom mindset and practical ministry skills.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">🤲</div>
+                        <h4>Community Service</h4>
+                        <p>Demonstrating Christ's love through practical outreach and humanitarian initiatives.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">📖</div>
+                        <h4>Teaching Ministry</h4>
+                        <p>Delivering systematic kingdom teaching that transforms mindsets and establishes truth.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">🎵</div>
+                        <h4>Worship & Arts</h4>
+                        <p>Cultivating creative expression that ushers in divine presence and cultural transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== TESTIMONIALS SECTION ==================== -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title text-white" data-aos="fade-up">
+                        <span class="title-accent">Lives Being Transformed</span>
+                    </h2>
+                    <p class="section-subtitle text-white-50" data-aos="fade-up" data-aos-delay="100">
+                        Real stories of breakthrough, healing, and supernatural encounters
+                    </p>
+                </div>
+            </div>
+            <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card" data-aos="fade-up">
+                                    <p class="testimonial-text">"I was really blessed with your ministration. The teaching on kingdom alignment completely transformed my understanding of purpose. Thank you so much man of God!"</p>
+                                    <div class="testimonial-author">Alirn Mike</div>
+                                    <div class="testimonial-location">Egerton University, Kenya</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card">
+                                    <p class="testimonial-text">"Amen! I feel that message was meant for me. I was feeling so stressed and thought everything was gone. This ministry gave me hope again. Thank you so much!"</p>
+                                    <div class="testimonial-author">Obby Malasya</div>
+                                    <div class="testimonial-location">Ministry Follower</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card">
+                                    <p class="testimonial-text">"The Jesus Fest gathering was unlike anything I've experienced. Seven hours in God's presence changed my life forever. The power and glory that manifested was indescribable!"</p>
+                                    <div class="testimonial-author">Grace Wanjiku</div>
+                                    <div class="testimonial-location">Nyahururu, Kenya</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== PARTNERSHIP SECTION ==================== -->
+    <section id="partnership" class="section partnership-section">
+        <div class="container position-relative">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title text-white" data-aos="fade-up">
+                        <span class="title-accent">Partner With Us</span>
+                    </h2>
+                    <p class="section-subtitle text-white-50" data-aos="fade-up" data-aos-delay="100">
+                        Join us in advancing the kingdom across nations through strategic partnership
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="partnership-card">
+                        <div class="partnership-icon">🤝</div>
+                        <h4 class="mb-3">Ministry Partner</h4>
+                        <p>Support our mission through monthly partnership and help us reach more nations with the gospel message.</p>
+                        <a href="#contact" class="btn btn-light-custom mt-3">Join Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="partnership-card">
+                        <div class="partnership-icon">🙌</div>
+                        <h4 class="mb-3">Volunteer</h4>
+                        <p>Use your gifts and talents to serve in events, outreach programs, and community transformation initiatives.</p>
+                        <a href="#contact" class="btn btn-light-custom mt-3">Get Involved</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="300">
+                    <div class="partnership-card">
+                        <div class="partnership-icon">🌟</div>
+                        <h4 class="mb-3">Host an Event</h4>
+                        <p>Bring the revival to your city, campus, or nation. Partner with us to host transformative gatherings.</p>
+                        <a href="#contact" class="btn btn-light-custom mt-3">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== NEWSLETTER SECTION ==================== -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card" data-aos="zoom-in">
+                <h2 class="mb-3">Stay Connected with the Movement</h2>
+                <p class="text-muted mb-4">Get kingdom insights, event updates, and spiritual resources delivered to your inbox</p>
+                <form class="newsletter-form">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email address" required>
+                        <button class="btn btn-primary-custom" type="submit">
+                            <i class="bi bi-send-fill me-2"></i>Subscribe
+                        </button>
+                    </div>
+                </form>
+                <p class="text-muted mt-3 mb-0"><small>Join 9,400+ believers receiving weekly inspiration</small></p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title" data-aos="fade-up">
+                        <span class="title-accent">Connect With Us</span>
+                    </h2>
+                    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Reach out for partnerships, event bookings, prayer requests, or to learn more about our movement
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h4>Our Location</h4>
+                        <p class="text-muted mb-0">Nairobi, Kenya</p>
+                        <p class="text-muted">East Africa Regional Hub</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <a href="tel:0740528596">+254 740 528596</a>
+                        <p class="text-muted mt-2 mb-0">Mon - Fri: 9AM - 6PM EAT</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <a href="mailto:info@kingdomnationglobal.org">info@kingdomnationglobal.org</a>
+                        <p class="text-muted mt-2 mb-0">We respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== FLOATING ELEMENTS ==================== -->
+    <a href="https://wa.me/254740528596" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+    
+    <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+        <i class="bi bi-moon-stars-fill"></i>
+    </button>
+    
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">KINGDOM NATION GLOBAL</div>
+                    <p class="text-white-50 mb-4">An international revival movement aligning nations with kingdom principles, empowering youth, and transforming communities across the globe.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#vision">About Us</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#ministries">Ministries</a></li>
+                        <li><a href="#partnership">Partner</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Ministries</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Campus Ministry</a></li>
+                        <li><a href="#">Leadership Training</a></li>
+                        <li><a href="#">Digital Missions</a></li>
+                        <li><a href="#">International Outreach</a></li>
+                        <li><a href="#">Community Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Teachings</a></li>
+                        <li><a href="#">Prayer Requests</a></li>
+                        <li><a href="#">Testimonies</a></li>
+                        <li><a href="#">Give</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Kingdom Nation Global. All rights reserved.</p>
+                <p class="mt-2">Transforming Nations | Empowering Youth | Advancing the Kingdom</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animated counter for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        };
+        
+        // Observer for stats animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number[data-count]');
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.getAttribute('data-count'));
+                        animateCounter(stat, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) {
+            statsObserver.observe(statsBar);
+        }
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletterForm.querySelector('input[type="email"]').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive updates soon.`);
+                newsletterForm.reset();
+            });
+        }
+        
+        // Dark mode toggle (basic implementation)
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        let darkMode = false;
+        
+        darkModeToggle.addEventListener('click', () => {
+            darkMode = !darkMode;
+            if (darkMode) {
+                darkModeToggle.innerHTML = '<i class="bi bi-sun-fill"></i>';
+                document.body.style.filter = 'invert(0.9) hue-rotate(180deg)';
+                document.querySelectorAll('img, video').forEach(media => {
+                    media.style.filter = 'invert(1) hue-rotate(180deg)';
+                });
+            } else {
+                darkModeToggle.innerHTML = '<i class="bi bi-moon-stars-fill"></i>';
+                document.body.style.filter = 'none';
+                document.querySelectorAll('img, video').forEach(media => {
+                    media.style.filter = 'none';
+                });
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                }
+            });
+        });
+        
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBackground = document.querySelector('.hero-background');
+            if (heroBackground) {
+                heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
